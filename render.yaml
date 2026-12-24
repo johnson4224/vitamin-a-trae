@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: vitamin-a-learn
+    runtime: python
+    plan: free
+    region: singapore
+    branch: main
+    autoDeployTrigger: "off"
+    buildCommand: sha256sum -c SHA256SUMS && python -m zipfile -e Vitamin-A-Render.zip . && python -m pip install -r backend/requirements.txt
+    startCommand: python -m uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.12"
+      - key: LLM_MODEL
+        value: deepseek-flash
